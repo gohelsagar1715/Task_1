@@ -6,26 +6,34 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="25dp"
-    android:background="@color/screen_bg">
+ >
 
         <ImageView
             android:src="@android:drawable/ic_menu_myplaces"
-            style="@style/icon"/>
-
-        <TextView
-            android:text="Welcome Back!"
-            style="@style/textview1"
+            style="@style/icon"
             />
 
         <TextView
+            android:layout_marginTop="20dp"
+            android:text="Welcome Back!"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            style="@style/textview1"/>
+
+        <TextView
+            android:layout_marginTop="6dp"
             android:text="Login to your account"
+            android:textSize="20sp"
             style="@style/textview2"/>
 
         <EditText
             android:id="@+id/edtEmail"
             android:drawableStart="@android:drawable/ic_dialog_email"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:hint="Enter your email"
             android:background="@drawable/bg_edittext"
+            android:textSize="20sp"
             android:layout_marginTop="10dp"
             style="@style/Edittext"
             />
@@ -33,31 +41,49 @@
         <EditText
             android:id="@+id/edtPassword"
             android:drawableStart="@android:drawable/ic_lock_lock"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:hint="Enter your password"
             android:background="@drawable/bg_edittext"
+            android:textSize="20sp"
+            android:layout_marginTop="20dp"
             style="@style/Edittext"
+
             />
 
         <TextView
             android:id="@+id/txtForgot"
             android:layout_gravity="end"
+            android:layout_marginTop="10dp"
             android:text="Forgot Password?"
-            style="@style/textview3"/>
+            android:textSize="15sp"
+            android:textStyle="bold"
+            style="@style/textview3"
+            />
 
         <Button
             android:id="@+id/btnLogin"
+            android:layout_marginTop="28dp"
             android:background="@drawable/bg_button"
             android:text="LOGIN"
             app:backgroundTint="@null"
-            style="@style/Button"/>
+            android:textSize="16sp"
+            android:textStyle="bold"
+            style="@style/Button"
+            />
 
         <TextView
             android:text="Don't have an account? "
-            style="@style/textview2"/>
+            android:textSize="14sp"
+            android:layout_marginTop="15dp"
+            style="@style/textview2"
+            />
 
         <TextView
             android:id="@+id/txtSignup"
             android:text="Sign Up"
-             style="@style/textview3"/>
-
-    </LinearLayout>
+            android:textSize="14sp"
+            android:textStyle="bold"
+            style="@style/textview3"
+            />
+</LinearLayout>

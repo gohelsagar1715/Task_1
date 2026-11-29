@@ -6,75 +6,105 @@
     android:orientation="vertical"
     android:gravity="center"
     android:padding="25dp"
-    android:background="@color/screen_bg">
+ >
 
         <ImageView
             android:src="@android:drawable/ic_menu_add"
             style="@style/icon"
-           />
+            />
 
         <TextView
             android:text="Sign up to get started"
+            android:textSize="24sp"
+            android:textStyle="bold"
             style="@style/textview1"/>
 
         <EditText
             android:id="@+id/edtName"
             android:drawableStart="@android:drawable/ic_menu_myplaces"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:hint="Enter your full name"
             android:background="@drawable/bg_edittext"
+            android:textSize="20sp"
+            android:layout_marginTop="20dp"
             style="@style/Edittext"
             />
 
         <EditText
             android:id="@+id/edtEmail"
             android:drawableStart="@android:drawable/ic_dialog_email"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:background="@drawable/bg_edittext"
             android:hint="Enter your email"
+            android:textSize="20sp"
+            android:layout_marginTop="20dp"
             style="@style/Edittext"
             />
 
         <EditText
             android:id="@+id/edtMobile"
-            android:drawableStart="@android:drawable/ic_menu_call"
+            android:layout_marginTop="20dp"
             android:background="@drawable/bg_edittext"
+            android:drawableStart="@android:drawable/ic_menu_call"
+            android:drawablePadding="12dp"
             android:hint="Enter mobile number"
-            android:inputType="phone"
             android:maxLength="10"
+            android:paddingStart="12dp"
+            android:textSize="20sp"
             style="@style/Edittext"
-
             />
 
         <EditText
             android:id="@+id/edtPassword"
             android:drawableStart="@android:drawable/ic_lock_lock"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:background="@drawable/bg_edittext"
             android:hint="Create password"
+            android:textSize="20sp"
+            android:layout_marginTop="20dp"
             style="@style/Edittext"
             />
 
         <EditText
             android:id="@+id/edtConfirmPassword"
             android:drawableStart="@android:drawable/ic_lock_lock"
+            android:drawablePadding="12dp"
+            android:paddingStart="12dp"
             android:background="@drawable/bg_edittext"
             android:hint="Confirm password"
+            android:textSize="20sp"
+            android:layout_marginTop="20dp"
             style="@style/Edittext"
             />
 
         <Button
             android:id="@+id/btnSignup"
+            android:layout_marginTop="25dp"
             android:background="@drawable/bg_button"
             app:backgroundTint="@null"
             android:text="CREATE ACCOUNT"
-            style="@style/Button"/>
+            android:textSize="18sp"
+            android:textStyle="bold"
+            style="@style/Button"
+            />
 
         <TextView
             android:text="Already have an account? "
-            style="@style/textview2"/>
+            android:textSize="14sp"
+            android:layout_marginTop="15dp"
+            style="@style/textview2"
+            />
 
         <TextView
             android:id="@+id/txtLogin"
             android:text="Login"
-            style="@style/textview3"/>
+            android:textSize="14sp"
+            android:textStyle="bold"
+            style="@style/textview3"
+            />
 
-    </LinearLayout>
+</LinearLayout>
 

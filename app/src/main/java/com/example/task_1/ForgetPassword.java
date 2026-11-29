@@ -1,6 +1,7 @@
 
 package com.example.task_1;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -30,9 +31,9 @@ public class ForgetPassword extends AppCompatActivity {
 
         btnUpdatePassword.setOnClickListener(v -> {
 
-            String email = edtEmail.getText().toString().trim();
-            String oldPassword = edtOldPassword.getText().toString().trim();
-            String newPassword = edtNewPassword.getText().toString().trim();
+            String email = edtEmail.getText().toString();
+            String oldPassword = edtOldPassword.getText().toString();
+            String newPassword = edtNewPassword.getText().toString();
 
             if (email.isEmpty()) {
                 edtEmail.setError("Enter your email");
@@ -58,14 +59,11 @@ public class ForgetPassword extends AppCompatActivity {
                 edtNewPassword.setError("New password must be different");
                 edtNewPassword.requestFocus();
 
-            } else {
-
-                Toast.makeText(this,
-                        "All fields are valid. Connect database to update password.",
-                        Toast.LENGTH_LONG).show();
             }
         });
-
-        txtBackLogin.setOnClickListener(v -> finish());
+        txtBackLogin.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+        });
     }
 }
