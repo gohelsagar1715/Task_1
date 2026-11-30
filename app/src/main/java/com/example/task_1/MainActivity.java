@@ -1,6 +1,8 @@
 package com.example.task_1;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.widget.Button;
@@ -17,14 +19,16 @@ public class MainActivity extends AppCompatActivity {
     Button btnLogin;
     TextView txtForgot, txtSignup;
     SQLiteDatabase db;
-
+    SharedPreferences sp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        db =openOrCreateDatabase("Task_1.db",MODE_PRIVATE,null);
+        sp = getSharedPreferences(ConstantSp.PREF, MODE_PRIVATE);
+
+        db =openOrCreateDatabase(ConstantSp.DBNAME,MODE_PRIVATE,null);
         String userTable="CREATE TABLE IF NOT EXISTS user(userid INTEGER PRIMARY KEY AUTOINCREMENT,name VARCHAR(50),email VARCHAR(30),contact VARCHAR(10),password VARCHAR(20))";
         db.execSQL(userTable);
 
@@ -48,6 +52,27 @@ public class MainActivity extends AppCompatActivity {
                 edtPassword.requestFocus();
 
             }else {
+
+                String checkuser = "SELECT * FROM user WHERE email='"+email+"'OR password='"+password+"'";
+                Cursor cursor=db.rawQuery(checkuser,null);
+
+                if(cursor.getCount()>0){
+
+                    while (cursor.moveToNext()){
+                        sp.edit().putString(ConstantSp.USER_ID,cursor.getString(0)).commit();
+                        sp.edit().putString(ConstantSp.USER_NAME,cursor.getString(1)).commit();
+                        sp.edit().putString(ConstantSp.USER_EMAIL,cursor.getString(2)).commit();
+                        sp.edit().putString(ConstantSp.USER_MOBILE,cursor.getString(3)).commit();
+                        sp.edit().putString(ConstantSp.USER_PASSWORD,cursor.getString(4)).commit();
+                    }
+                    Toast.makeText(this,"Login Successfull!",Toast.LENGTH_SHORT).show();
+                    Intent intent=new Intent(this, Dashboard.class);
+                    startActivity(intent);
+                }
+                else {
+                    Toast.makeText(this,"Invalid User!",Toast.LENGTH_SHORT).show();
+
+                }
 
             }
         });

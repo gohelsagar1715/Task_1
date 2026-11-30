@@ -85,6 +85,7 @@ public class Signup extends AppCompatActivity {
 
                     Toast.makeText(this,"User Created Successfully!",Toast.LENGTH_LONG).show();
                     Intent intent=new Intent(this, Dashboard.class);
+                    startActivity(intent);
                 }
             }
         });
