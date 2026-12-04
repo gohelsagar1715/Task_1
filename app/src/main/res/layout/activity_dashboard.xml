@@ -2,17 +2,72 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:gravity="center"
-    tools:context=".Dashboard">
+    android:layout_margin="20dp"
+    >
 
     <TextView
-        android:text="Dashbord"
+        android:text="Welcome User"
         style="@style/textview1"
         android:textSize="50sp"
         />
+
+    <Button
+        android:id="@+id/deleteprofile"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button"
+        android:text="DELETE PROFILE"
+        app:backgroundTint="@null"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        style="@style/Button"
+        />
+
+    <Button
+        android:id="@+id/logout"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button"
+        android:text="LOGOUT"
+        app:backgroundTint="@null"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        style="@style/Button"
+        />
+
+    <Button
+        android:id="@+id/profile"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button"
+        android:text="PROFILE"
+        app:backgroundTint="@null"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        style="@style/Button"
+        />
+
+    <Button
+        android:id="@+id/category"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button"
+        android:text="CATEGORY"
+        app:backgroundTint="@null"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        style="@style/Button"
+        />
+
+    <Button
+        android:id="@+id/wishlist"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_button"
+        android:text="WISHLIST"
+        app:backgroundTint="@null"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        style="@style/Button" />
 
 </LinearLayout>
