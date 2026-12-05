@@ -1,7 +1,9 @@
 
 package com.example.task_1;
 
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -11,16 +13,22 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+
+
 public class ForgetPassword extends AppCompatActivity {
 
     EditText edtEmail, edtOldPassword, edtNewPassword;
     Button btnUpdatePassword;
     TextView txtBackLogin;
 
+    SQLiteDatabase db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_forgot_password);
+
+        db = openOrCreateDatabase(ConstantSp.DBNAME, MODE_PRIVATE, null);
 
         edtEmail = findViewById(R.id.edtEmail);
         edtOldPassword = findViewById(R.id.edtOldPassword);
@@ -59,6 +67,26 @@ public class ForgetPassword extends AppCompatActivity {
                 edtNewPassword.setError("New password must be different");
                 edtNewPassword.requestFocus();
 
+            }else {
+                ContentValues cv = new ContentValues();
+
+                cv.put(ConstantSp.PASSWORD_COLUMN , newPassword);
+
+                int result = db.update("user",cv,"email = ? AND password = ?",new String[]{email, oldPassword});
+
+                if (result > 0) {
+
+                    Toast.makeText(this, "Password Updated Successfully!", Toast.LENGTH_SHORT).show();
+
+                    Intent intent = new Intent(ForgetPassword.this, MainActivity.class);
+                    startActivity(intent);
+                    finish();
+
+                } else {
+
+                    Toast.makeText(this, "Invalid Email or Old Password!", Toast.LENGTH_SHORT).show();
+
+                }
             }
         });
         txtBackLogin.setOnClickListener(v -> {

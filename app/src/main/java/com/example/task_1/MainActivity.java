@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
             }else {
 
-                String checkuser = "SELECT * FROM user WHERE email='"+email+"'OR password='"+password+"'";
+                String checkuser = "SELECT * FROM user WHERE email='"+email+"' AND password='"+password+"'";
                 Cursor cursor=db.rawQuery(checkuser,null);
 
                 if(cursor.getCount()>0){

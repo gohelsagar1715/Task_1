@@ -9,5 +9,6 @@ public class ConstantSp {
     public static final String USER_EMAIL="user_email";
     public static final String USER_MOBILE="user_mobile";
     public static final String USER_PASSWORD="user_password";
+    public static final String PASSWORD_COLUMN= "password";
 
 }
